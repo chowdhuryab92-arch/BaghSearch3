@@ -1,0 +1,8 @@
+news https://www.prothomalo.com/feed
+news https://feeds.bbci.co.uk/bengali/rss.xml
+web https://www.prothomalo.com
+web https://bangla.bdnews24.com
+web https://www.kalerkantho.com
+web https://www.jagonews24.com
+web https://bangladesh.gov.bd
+web https://www.thedailystar.net

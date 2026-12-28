@@ -1,0 +1,115 @@
+# bagh_sites.py থেকে তৈরি — সরাসরি এডিট না করে সেখানে বদলাও
+# news
+https://www.prothomalo.com
+https://www.kalerkantho.com
+https://bangla.bdnews24.com
+https://www.jugantor.com
+https://www.ittefaq.com.bd
+https://www.samakal.com
+https://www.banglanews24.com
+https://www.dhakapost.com
+https://www.tbsnews.net/bangla
+https://www.dailyinqilab.com
+https://www.risingbd.com
+https://www.bd-pratidin.com
+https://www.ajkalerkantho.com
+https://www.jaijaidinbd.com
+https://www.manobkantha.com.bd
+# knowledge
+https://bn.wikipedia.org/wiki/বাংলাদেশ
+https://bn.wikipedia.org/wiki/বাংলা_ভাষা
+https://bn.wikipedia.org/wiki/ঢাকা
+https://bn.wikipedia.org/wiki/চট্টগ্রাম
+https://bn.wikipedia.org/wiki/রয়েল_বেঙ্গল_টাইগার
+# blog
+https://www.somewhereinblog.net
+https://blog.bdnews24.com
+https://medium.com/tag/bangla
+https://www.banglablog.com
+https://sachaldotcom.wordpress.com
+https://banglaboi.blogspot.com
+https://banglatech24.blogspot.com
+https://www.banglacyber.com
+https://bnblogs.com
+https://deshiblog.com
+# tech_edu
+https://www.banglacyber.com/category/tech
+https://www.techshohor.com
+https://www.techguru.com.bd
+https://bn.10minuteschool.com
+https://shikho.com
+https://www.bohubrihi.com
+https://www.banglatech24.com
+https://bn.wikihow.com
+# literature
+https://www.abasar.com
+https://www.kaliokalam.com
+https://www.banglamusic.com
+https://bn.wikisource.org/wiki/প্রধান_পাতা
+https://www.banglapedia.org
+# sports
+https://www.prothomalo.com/sports
+https://www.kalerkantho.com/sports
+https://www.cricbuzz.com/cricket-team/bangladesh
+https://www.bdcrictime.com
+# govt
+https://www.bangladesh.gov.bd
+https://www.bangladeshbank.org.bd
+https://www.bcc.gov.bd
+# jobs
+https://www.bdjobs.com
+http://www.bpsc.gov.bd
+https://alljobs.teletalk.com.bd
+# service
+https://www.mygov.bd
+https://dghs.gov.bd
+http://www.ais.gov.bd
+https://nbr.gov.bd
+https://bbs.gov.bd
+https://brta.gov.bd
+https://www.epassport.gov.bd
+https://land.gov.bd
+# education
+https://nctb.gov.bd
+http://www.educationboardresults.gov.bd
+https://www.nu.ac.bd
+https://www.du.ac.bd
+https://www.cu.ac.bd
+https://www.buet.ac.bd
+https://www.sust.edu
+# news_more
+https://www.thedailystar.net/bangla
+https://www.bbc.com/bengali
+https://www.dw.com/bn
+# government
+https://bangladesh.gov.bd
+https://cabinet.gov.bd
+https://moedu.gov.bd
+https://dshe.gov.bd
+https://mopme.gov.bd
+https://dghs.gov.bd
+https://dgda.gov.bd
+https://nidw.gov.bd
+https://passport.gov.bd
+https://brta.gov.bd
+https://nbr.gov.bd
+https://land.gov.bd
+https://bbs.gov.bd
+https://bmd.gov.bd
+https://railway.gov.bd
+https://brtc.gov.bd
+https://tcb.gov.bd
+https://dae.gov.bd
+https://police.gov.bd
+https://fireservice.gov.bd
+# education_health
+https://educationboardresults.gov.bd
+https://dhakaeducationboard.gov.bd
+https://ru.ac.bd
+https://ju.ac.bd
+https://bou.ac.bd
+https://banglapedia.org
+https://icddrb.org
+https://bb.org.bd
+https://ugc.gov.bd
+https://teachers.gov.bd

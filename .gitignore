@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+PIPI_DATA/
+*.sqlite*
+spider/bagh_index.db
+spider/media.json
+spider/news.json
+c_crawler/*.o
+c_crawler/bagh
+c_crawler/bagh_index.db

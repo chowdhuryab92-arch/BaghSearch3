@@ -1,0 +1,11 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>গোপনীয়তা — বাঘ সার্চ</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap"><style>body{font:17px/1.8 "Hind Siliguri",sans-serif;max-width:640px;margin:auto;padding:20px;background:#f2fbf8;color:#0c2e2a}button{font:inherit;padding:10px 20px;border:0;border-radius:99px;background:#d8344f;color:#fff}</style>
+<h1>গোপনীয়তা নীতি</h1>
+<p>সার্চ হিস্টরি, চ্যাট ও সেটিং আপনার ব্রাউজারে থাকে। লগইন করলে চ্যাট, লাইব্রেরি ও হিস্টরি Firebase-এ সিঙ্ক হতে পারে।</p>
+<p>সার্চের শব্দ বাঘের সার্ভারে যায়, আর ফল আনতে উইকিপিডিয়ার মতো বাইরের উৎসেও যেতে পারে। রিপোর্ট করলে প্রশ্ন ও লিংক সার্ভারে জমা হয়।</p>
+<h2>ডেটা মোছা</h2><p>নিচের বোতাম শুধু এই ডিভাইসের ডেটা মোছে, Firebase-এর ডেটা নয়।</p>
+<button id="x">এই ডিভাইসের ডেটা মুছুন</button> <p id="m" role="status"></p><a href="./">বাঘে ফিরুন</a>
+<script>x.onclick=async()=>{if(x.dataset.ok!=='1'){x.dataset.ok='1';x.textContent='নিশ্চিত? আবার চাপুন';return}
+try{localStorage.clear();sessionStorage.clear();for(const d of await indexedDB.databases?.()||[])indexedDB.deleteDatabase(d.name);for(const k of await caches.keys())await caches.delete(k);m.textContent='মোছা হয়েছে।'}catch(e){m.textContent='সব মোছা যায়নি। ব্রাউজারের সাইট ডেটা থেকে মুছুন।'}}</script>
+
+<p>ইনডেক্সে না-পাওয়া সার্চের কথাগুলো, কে খুঁজেছে তা ছাড়া, ইনডেক্স উন্নত করতে জমা রাখা হতে পারে।</p>
