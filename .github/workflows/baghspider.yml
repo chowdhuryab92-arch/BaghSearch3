@@ -81,7 +81,7 @@ jobs:
           git config user.name baghbot
           git config user.email baghbot@users.noreply.github.com
           git add -f bagh_index.db media.json news.json index-ids.txt index-seen.txt catalog.txt 2>/dev/null || true
-          git add -u
+          git add -A
           git reset -- PIPI_DATA 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "crawl update"
