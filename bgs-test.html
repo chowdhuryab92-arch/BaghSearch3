@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বাঘ API টেস্ট</title>
+<style>body{font-family:system-ui,sans-serif;padding:20px}button{padding:14px 20px;font-size:1rem}pre{white-space:pre-wrap;word-break:break-all;background:#f2f2f2;padding:12px}</style>
+</head><body>
+<h3>ধাপ ২ টেস্ট</h3>
+<button id="b">চাবি তৈরি করুন</button>
+<pre id="o"></pre>
+<script>
+let d = localStorage.getItem('bgs_device');
+if (!d) { d = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2,'0')).join(''); localStorage.setItem('bgs_device', d); }
+document.getElementById('b').onclick = async () => {
+  const o = document.getElementById('o');
+  o.textContent = 'অপেক্ষা করুন...';
+  try {
+    const r = await fetch('/api/bgs', { method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ name: 'টেস্ট প্রজেক্ট', link: 'https://bagh-search.edgeone.dev', device: d }) });
+    o.textContent = r.status + '\n' + await r.text();
+  } catch (e) { o.textContent = 'ভুল: ' + e.message; }
+};
+</script>
+</body></html>
