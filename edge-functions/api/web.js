@@ -3,4 +3,83 @@
 const _hits=new Map();
 function _over(r,max){const ip=(r.eo&&r.eo.clientIp)||r.headers.get('EO-Client-IP')||'',k=ip+'|'+Math.floor(Date.now()/6e4);if(_hits.size>5000)_hits.clear();const n=(_hits.get(k)||0)+1;_hits.set(k,n);return !!ip&&n>max}
 const _busy=o=>new Response(JSON.stringify(o),{status:429,headers:{'Content-Type':'application/json; charset=utf-8','Retry-After':'60','Cache-Control':'no-store'}});
-export async function onRequestGet(c){if(new URL(c.request.url).searchParams.get('q')&&_over(c.request,40))return _busy({results:[]});return _onRequestGet(c)}
+async function bghSearch(c){if(new URL(c.request.url).searchParams.get('q')&&_over(c.request,40))return _busy({results:[]});return _onRequestGet(c)}
+
+
+// ---- বাঘ API: অন্য ডোমেইনের অনুমতি (CORS) ও চাবি যাচাই ----
+const BGH_CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-api-key',
+};
+let bghCached = { token: '', until: 0 };
+
+const bghReply = (status, message) => new Response(JSON.stringify({ ok: false, message, results: [] }), {
+  status,
+  headers: { ...BGH_CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+});
+const bghText = (s) => new TextEncoder().encode(s);
+const bghB64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+async function bghToken(env) {
+  const now = Math.floor(Date.now() / 1000);
+  if (bghCached.until > now) return bghCached.token;
+  const pem = (env.FB_PRIVATE_KEY_1 + env.FB_PRIVATE_KEY_2).replace(/-----[^-]+-----|\\n|[^A-Za-z0-9+/=]/g, '');
+  const head = bghB64(bghText(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
+  const claim = bghB64(bghText(JSON.stringify({
+    iss: env.FB_CLIENT_EMAIL.trim(), scope: 'https://www.googleapis.com/auth/datastore',
+    aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600,
+  })));
+  const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, bghText(head + '.' + claim));
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=' + head + '.' + claim + '.' + bghB64(sig),
+  });
+  if (!res.ok) throw new Error('token ' + res.status);
+  bghCached = { token: (await res.json()).access_token, until: now + 3000 };
+  return bghCached.token;
+}
+
+async function bghKeyExists(key, env) {
+  const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bghText(key)))]
+    .map((b) => b.toString(16).padStart(2, '0')).join('');
+  const url = 'https://firestore.googleapis.com/v1/projects/' + env.FB_PROJECT_ID.trim()
+    + '/databases/(default)/documents/bgs_keys/' + hash;
+  const res = await fetch(url, { headers: { Authorization: 'Bearer ' + await bghToken(env) } });
+  if (res.status === 404) return false;
+  if (!res.ok) throw new Error('firestore ' + res.status);
+  return true;
+}
+
+// নিজের সাইট থেকে আসা সার্চে চাবি লাগে না
+function bghOwnSite(request) {
+  if (request.headers.get('sec-fetch-site') === 'same-origin') return true;
+  const from = request.headers.get('origin') || request.headers.get('referer');
+  try { return !!from && new URL(from).host === new URL(request.url).host; } catch { return false; }
+}
+
+export function onRequestOptions() {
+  return new Response(null, { status: 204, headers: BGH_CORS });
+}
+
+export async function onRequestGet(c) {
+  const { request, env } = c;
+  if (!bghOwnSite(request)) {
+    const key = (request.headers.get('x-api-key')
+      || (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '')).trim();
+    if (!/^BGS@[A-Za-z0-9]{12}GCturbo$/.test(key)) return bghReply(401, 'সঠিক API চাবি দিন');
+    try {
+      if (!await bghKeyExists(key, env)) return bghReply(401, 'চাবিটি বৈধ নয়');
+    } catch {
+      return bghReply(503, 'চাবি যাচাই করা যায়নি, পরে আবার চেষ্টা করুন');
+    }
+  }
+  const res = await bghSearch(c);
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(BGH_CORS)) out.headers.set(k, v);
+  out.headers.append('Vary', 'Origin');
+  return out;
+}
